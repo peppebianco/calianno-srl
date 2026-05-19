@@ -7,6 +7,7 @@
 <meta name="description" content="Calianno S.R.L Impresa Edile – Ristrutturazione masserie, ville e appartamenti, costruzioni civili, piscine. Operiamo a Cisternino, Locorotondo, Ostuni, Fasano, Monopoli, Polignano a Mare.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>
   :root {
     --cream: #F5F0E8;
@@ -172,9 +173,8 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(135deg, rgba(26,20,16,0.92) 0%, rgba(45,35,26,0.75) 50%, rgba(26,20,16,0.88) 100%),
-      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="%231A1410"/><path d="M0 30 L60 30 M30 0 L30 60" stroke="%23B5683A" stroke-width="0.3" opacity="0.2"/></svg>');
-    background-size: cover;
+      linear-gradient(135deg, rgba(26,20,16,0.88) 0%, rgba(45,35,26,0.62) 50%, rgba(26,20,16,0.84) 100%),
+      url('foto1.jpg') center/cover no-repeat;
   }
 
   .hero-shapes {
@@ -500,12 +500,15 @@
     background: linear-gradient(135deg, var(--terracotta-dark), var(--dark-mid));
     border-radius: 8px;
     height: 460px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 80px;
     position: relative;
     overflow: hidden;
+  }
+
+  .masserie-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .masserie-img-box::after {
@@ -596,12 +599,36 @@
   }
 
   .zone-map {
-    background: var(--white);
     border-radius: 12px;
-    padding: 32px;
-    box-shadow: 0 4px 40px rgba(0,0,0,0.06);
-    position: relative;
     overflow: hidden;
+  }
+
+  /* Leaflet pin personalizzato */
+  .cal-pin-wrap { display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .cal-pin-label {
+    background: #B5683A;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-family: Inter, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(181,104,58,0.5);
+    letter-spacing: 0.3px;
+  }
+  .cal-pin-dot {
+    width: 10px; height: 10px;
+    background: #B5683A;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 1px 6px rgba(181,104,58,0.7);
+    animation: pulse 2s infinite;
+  }
+  .leaflet-popup-content-wrapper {
+    border-radius: 10px !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15) !important;
+    font-family: Inter, sans-serif !important;
   }
 
   .zone-map-bg {
@@ -1262,6 +1289,22 @@
     .btn-primary, .btn-outline { justify-content: center; }
   }
 
+  /* ─── GALLERY ────────────────────────────── */
+  .gal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 4px;
+  }
+  .gal-item { overflow: hidden; position: relative; cursor: pointer; }
+  .gal-item img {
+    width: 100%; height: 240px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+  }
+  .gal-item:hover img { transform: scale(1.07); }
+  .gal-item.tall img { height: 488px; }
+
   /* ─── SCROLL REVEAL ──────────────────────── */
   .reveal {
     opacity: 0;
@@ -1477,7 +1520,9 @@
 
   <div class="masserie-inner">
     <div class="masserie-visual reveal">
-      <div class="masserie-img-box">🏡</div>
+      <div class="masserie-img-box">
+        <img src="foto3.jpg" alt="Masseria Pugliese - Calianno SRL">
+      </div>
       <div class="masserie-badge-box">
         <div class="masserie-badge-num">20+</div>
         <div class="masserie-badge-txt" data-it="Masserie Restaurate" data-en="Farmhouses Restored">Masserie Restaurate</div>
@@ -1578,37 +1623,8 @@
     </div>
 
     <div class="zone-map reveal">
-      <div class="zone-map-bg">
-        <span>🗺️</span>
-        <div class="zone-pins">
-          <!-- Positions are approximate for the visual layout -->
-          <div class="zone-pin" style="top:42%;left:38%">
-            <div class="zone-pin-dot"></div>
-            <div class="zone-pin-label">Cisternino</div>
-          </div>
-          <div class="zone-pin" style="top:35%;left:48%">
-            <div class="zone-pin-dot"></div>
-            <div class="zone-pin-label">Locorotondo</div>
-          </div>
-          <div class="zone-pin" style="top:28%;left:62%">
-            <div class="zone-pin-dot"></div>
-            <div class="zone-pin-label">Fasano</div>
-          </div>
-          <div class="zone-pin" style="top:60%;left:30%">
-            <div class="zone-pin-dot"></div>
-            <div class="zone-pin-label">Ostuni</div>
-          </div>
-          <div class="zone-pin" style="top:22%;left:72%">
-            <div class="zone-pin-dot"></div>
-            <div class="zone-pin-label">Monopoli</div>
-          </div>
-          <div class="zone-pin" style="top:15%;left:80%">
-            <div class="zone-pin-dot"></div>
-            <div class="zone-pin-label">Polignano</div>
-          </div>
-        </div>
-      </div>
-      <p style="margin-top:16px;font-size:13px;color:var(--gray);text-align:center;" data-it="Contattaci per verificare copertura in altri comuni" data-en="Contact us to verify coverage in other towns">
+      <div id="leaflet-map" style="width:100%;height:460px;border-radius:12px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,0.12);"></div>
+      <p style="margin-top:14px;font-size:13px;color:var(--gray);text-align:center;" data-it="Contattaci per verificare copertura in altri comuni" data-en="Contact us to verify coverage in other towns">
         Contattaci per verificare copertura in altri comuni
       </p>
     </div>
@@ -1666,6 +1682,29 @@
         Tutti i lavori sono coperti da garanzia contrattuale. Siamo sempre disponibili per qualsiasi intervento post-consegna.
       </p>
     </div>
+  </div>
+</section>
+
+
+<!-- ═══ GALLERY ══════════════════════════════════════════════════════ -->
+<section id="gallery" style="background:var(--dark);padding:90px 8%;">
+  <div style="text-align:center;margin-bottom:48px" class="reveal">
+    <span class="section-tag" style="color:var(--stone);" data-it="I Nostri Lavori" data-en="Our Work">I Nostri Lavori</span>
+    <h2 class="section-title" style="color:white;" data-it="Le nostre realizzazioni in Puglia" data-en="Our achievements in Puglia">Le nostre realizzazioni in Puglia</h2>
+    <p style="color:rgba(255,255,255,0.45);margin-top:12px;font-size:16px;" data-it="Masserie, costruzioni, piscine e ristrutturazioni" data-en="Farmhouses, constructions, pools and renovations">Masserie, costruzioni, piscine e ristrutturazioni</p>
+  </div>
+  <div class="gal-grid reveal">
+    <div class="gal-item"><img src="foto1.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item tall"><img src="foto2.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item"><img src="foto4.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item"><img src="foto5.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item"><img src="foto6.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item"><img src="foto7.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item tall"><img src="foto8.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item"><img src="foto9.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item"><img src="foto10.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item"><img src="foto11.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item"><img src="foto12.jpg" alt="Lavori Calianno SRL"></div>
   </div>
 </section>
 
@@ -1757,8 +1796,8 @@
 <!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
 <footer>
   <div class="footer-logo">CALIANNO <span>S.R.L</span></div>
-  <p data-it="© 2025 Calianno S.R.L Impresa Edile – Puglia" data-en="© 2025 Calianno S.R.L Construction Company – Puglia">
-    © 2025 Calianno S.R.L Impresa Edile – Puglia
+  <p data-it="© 2026 Calianno S.R.L Impresa Edile – Puglia" data-en="© 2026 Calianno S.R.L Construction Company – Puglia">
+    © 2026 Calianno S.R.L Impresa Edile – Puglia
   </p>
   <ul class="footer-links">
     <li><a href="#home" data-it="Home" data-en="Home">Home</a></li>
@@ -2022,6 +2061,54 @@ window.addEventListener('scroll', () => {
     ? 'rgba(26,20,16,0.98)'
     : 'rgba(26,20,16,0.95)';
 });
+</script>
+
+<!-- ═══ LEAFLET MAP ═══════════════════════════════════════════════════ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function() {
+  const map = L.map('leaflet-map', {
+    center: [40.855, 17.38],
+    zoom: 10,
+    scrollWheelZoom: false,
+    zoomControl: true,
+    attributionControl: true
+  });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19
+  }).addTo(map);
+
+  function createIcon(label) {
+    return L.divIcon({
+      className: '',
+      html: '<div class="cal-pin-wrap"><div class="cal-pin-label">' + label + '</div><div class="cal-pin-dot"></div></div>',
+      iconSize: [1, 1],
+      iconAnchor: [0, 0]
+    });
+  }
+
+  const towns = [
+    { lat: 40.742, lon: 17.426, name: 'Cisternino',       desc: 'Valle d\'Itria · Sede principale' },
+    { lat: 40.755, lon: 17.327, name: 'Locorotondo',      desc: 'Valle d\'Itria' },
+    { lat: 40.838, lon: 17.361, name: 'Fasano',           desc: 'Costa Adriatica' },
+    { lat: 40.843, lon: 17.478, name: 'Torre Canne',      desc: 'Costa Adriatica' },
+    { lat: 40.733, lon: 17.575, name: 'Ostuni',           desc: 'La Città Bianca' },
+    { lat: 40.953, lon: 17.297, name: 'Monopoli',         desc: 'Costa Adriatica' },
+    { lat: 40.993, lon: 17.217, name: 'Polignano a Mare', desc: 'Costa Adriatica · Nord' }
+  ];
+
+  towns.forEach(function(t) {
+    L.marker([t.lat, t.lon], { icon: createIcon(t.name) })
+      .addTo(map)
+      .bindPopup(
+        '<strong style="font-family:Inter,sans-serif;font-size:14px;color:#1A1410;">' + t.name + '</strong>' +
+        '<br><span style="color:#6B6355;font-size:12px;font-family:Inter,sans-serif;">' + t.desc + '</span>'
+      );
+  });
+})();
 </script>
 
 </body>
