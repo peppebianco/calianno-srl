@@ -1291,19 +1291,136 @@
 
   /* ─── GALLERY ────────────────────────────── */
   .gal-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 4px;
+    columns: 3;
+    column-gap: 4px;
   }
-  .gal-item { overflow: hidden; position: relative; cursor: pointer; }
+  .gal-item {
+    break-inside: avoid;
+    margin-bottom: 4px;
+    overflow: hidden;
+    cursor: pointer;
+  }
   .gal-item img {
-    width: 100%; height: 240px;
-    object-fit: cover;
+    width: 100%;
+    height: auto;
     display: block;
-    transition: transform 0.55s ease;
+    transition: transform 0.5s ease;
   }
-  .gal-item:hover img { transform: scale(1.07); }
-  .gal-item.tall img { height: 488px; }
+  .gal-item:hover img { transform: scale(1.05); }
+
+  @media (max-width: 900px) { .gal-grid { columns: 2; } }
+  @media (max-width: 500px) { .gal-grid { columns: 1; } }
+
+  /* ─── SERVICE MODAL ──────────────────────── */
+  .svc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .svc-modal.open { opacity: 1; pointer-events: all; }
+
+  .svc-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(6px);
+  }
+
+  .svc-modal-box {
+    position: relative;
+    z-index: 1;
+    background: var(--dark);
+    border-radius: 16px;
+    width: 90vw;
+    max-width: 920px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 48px 44px;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    scrollbar-width: thin;
+    scrollbar-color: var(--terracotta) transparent;
+  }
+  .svc-modal.open .svc-modal-box { transform: translateY(0); }
+
+  .svc-modal-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    margin: -10px -10px 10px 0;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  .svc-modal-close:hover { background: var(--terracotta); }
+
+  .svc-modal-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .svc-modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .svc-modal-desc {
+    color: rgba(255,255,255,0.55);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .svc-modal-gallery {
+    columns: 2;
+    column-gap: 6px;
+  }
+  .sm-item {
+    break-inside: avoid;
+    margin-bottom: 6px;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: zoom-in;
+  }
+  .sm-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .sm-item:hover img { transform: scale(1.04); }
+
+  @media (max-width: 600px) {
+    .svc-modal-box { padding: 28px 20px; }
+    .svc-modal-gallery { columns: 1; }
+  }
+
+  /* cursore pointer su card servizi */
+  .servizio-card { cursor: pointer; }
 
   /* ─── SCROLL REVEAL ──────────────────────── */
   .reveal {
@@ -1450,7 +1567,7 @@
 
   <div class="servizi-grid">
 
-    <div class="servizio-card featured reveal">
+    <div class="servizio-card featured reveal" onclick="openServiceModal('masserie')" title="Vedi i nostri lavori">
       <span class="servizio-num">01</span>
       <span class="servizio-icon">🏛️</span>
       <h3 data-it="Ristrutturazione Masserie & Ville" data-en="Farmhouse & Villa Renovation">Ristrutturazione Masserie & Ville</h3>
@@ -1466,7 +1583,7 @@
       </ul>
     </div>
 
-    <div class="servizio-card reveal">
+    <div class="servizio-card reveal" onclick="openServiceModal('civili')" title="Vedi i nostri lavori">
       <span class="servizio-num">02</span>
       <span class="servizio-icon">🏢</span>
       <h3 data-it="Costruzioni Civili & Industriali" data-en="Civil & Industrial Construction">Costruzioni Civili & Industriali</h3>
@@ -1481,7 +1598,7 @@
       </ul>
     </div>
 
-    <div class="servizio-card reveal">
+    <div class="servizio-card reveal" onclick="openServiceModal('piscine')" title="Vedi i nostri lavori">
       <span class="servizio-num">03</span>
       <span class="servizio-icon">🏊</span>
       <h3 data-it="Realizzazione Piscine" data-en="Swimming Pool Construction">Realizzazione Piscine</h3>
@@ -1496,7 +1613,7 @@
       </ul>
     </div>
 
-    <div class="servizio-card reveal">
+    <div class="servizio-card reveal" onclick="openServiceModal('manutenzione')" title="Vedi i nostri lavori">
       <span class="servizio-num">04</span>
       <span class="servizio-icon">🔧</span>
       <h3 data-it="Manutenzione Ordinaria & Straordinaria" data-en="Ordinary & Extraordinary Maintenance">Manutenzione Ordinaria & Straordinaria</h3>
@@ -1694,17 +1811,18 @@
     <p style="color:rgba(255,255,255,0.45);margin-top:12px;font-size:16px;" data-it="Masserie, costruzioni, piscine e ristrutturazioni" data-en="Farmhouses, constructions, pools and renovations">Masserie, costruzioni, piscine e ristrutturazioni</p>
   </div>
   <div class="gal-grid reveal">
-    <div class="gal-item"><img src="foto1.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item tall"><img src="foto2.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item"><img src="foto4.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item"><img src="foto5.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item"><img src="foto6.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item"><img src="foto7.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item tall"><img src="foto8.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item"><img src="foto9.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item"><img src="foto10.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item"><img src="foto11.jpg" alt="Lavori Calianno SRL"></div>
-    <div class="gal-item"><img src="foto12.jpg" alt="Lavori Calianno SRL"></div>
+    <div class="gal-item"><img src="foto1.jpg" alt="Villa con piscina - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto3.jpg" alt="Costruzione trullo pugliese - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto5.jpg" alt="Realizzazione piscina - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto8.jpg" alt="Copertura in pietra leccese - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto2.jpg" alt="Cantiere masseria - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto9.jpg" alt="Costruzione civile - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto6.jpg" alt="Interni con volte - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto12.jpg" alt="Piscina in pietra - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto4.jpg" alt="Piscina in costruzione - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto10.jpg" alt="Archi in pietra leccese - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto7.jpg" alt="Ristrutturazione locale - Calianno SRL" loading="lazy"></div>
+    <div class="gal-item"><img src="foto11.jpg" alt="Costruzione villa - Calianno SRL" loading="lazy"></div>
   </div>
 </section>
 
@@ -1806,6 +1924,19 @@
     <li><a href="https://instagram.com/calianno_s.r.l" target="_blank">Instagram</a></li>
   </ul>
 </footer>
+
+
+<!-- ═══ SERVICE MODAL ════════════════════════════════════════════════ -->
+<div class="svc-modal" id="svcModal">
+  <div class="svc-modal-backdrop" onclick="closeServiceModal()"></div>
+  <div class="svc-modal-box">
+    <button class="svc-modal-close" onclick="closeServiceModal()">✕</button>
+    <span class="svc-modal-tag" id="modalTag">I Nostri Lavori</span>
+    <h2 class="svc-modal-title" id="modalTitle"></h2>
+    <p class="svc-modal-desc" id="modalDesc"></p>
+    <div class="svc-modal-gallery" id="modalGallery"></div>
+  </div>
+</div>
 
 
 <!-- ═══ WHATSAPP FLOAT ════════════════════════════════════════════════ -->
@@ -2062,6 +2193,78 @@ window.addEventListener('scroll', () => {
     : 'rgba(26,20,16,0.95)';
 });
 </script>
+
+<!-- ═══ SERVICE MODAL JS ══════════════════════════════════════════════ -->
+<script>
+const serviceData = {
+  masserie: {
+    tag: 'Ristrutturazione',
+    title: 'Masserie & Ville',
+    desc: 'Recupero e valorizzazione di masserie pugliesi storiche, rispettando l\'architettura tradizionale — trulli, lamie, pietra leccese — e integrando comfort moderni.',
+    photos: [
+      { src: 'foto3.jpg', alt: 'Costruzione cupola trullo in pietra' },
+      { src: 'foto8.jpg', alt: 'Copertura in pietra leccese dall\'alto' },
+      { src: 'foto6.jpg', alt: 'Interni con volte a botte' },
+      { src: 'foto10.jpg', alt: 'Archi in pietra - villa pugliese' }
+    ]
+  },
+  civili: {
+    tag: 'Costruzioni',
+    title: 'Costruzioni Civili & Industriali',
+    desc: 'Nuove costruzioni residenziali e industriali in blocchi di tufo e pietra leccese. Dalla fondazione alla consegna chiavi in mano, gestendo ogni fase progettuale.',
+    photos: [
+      { src: 'foto9.jpg', alt: 'Costruzione civile in blocchi di tufo' },
+      { src: 'foto10.jpg', alt: 'Archi in pietra leccese - costruzione' },
+      { src: 'foto11.jpg', alt: 'Villa in costruzione con archi' }
+    ]
+  },
+  piscine: {
+    tag: 'Realizzazione',
+    title: 'Piscine',
+    desc: 'Progettiamo e costruiamo piscine su misura per ville, masserie e abitazioni private. Design esclusivo con rivestimenti in pietra naturale e finiture impeccabili.',
+    photos: [
+      { src: 'foto1.jpg', alt: 'Villa con piscina completata' },
+      { src: 'foto12.jpg', alt: 'Piscina con bordo in pietra - completata' },
+      { src: 'foto4.jpg', alt: 'Piscina in costruzione - struttura' },
+      { src: 'foto5.jpg', alt: 'Vasca piscina in cemento armato' },
+      { src: 'foto2.jpg', alt: 'Cantiere piscina presso masseria storica' }
+    ]
+  },
+  manutenzione: {
+    tag: 'Manutenzione',
+    title: 'Ordinaria & Straordinaria',
+    desc: 'Interventi rapidi e professionali per qualsiasi lavoro di manutenzione, ristrutturazione di interni, locali commerciali e abitazioni private.',
+    photos: [
+      { src: 'foto7.jpg', alt: 'Ristrutturazione locale commerciale' },
+      { src: 'foto11.jpg', alt: 'Ristrutturazione esterna villa' },
+      { src: 'foto10.jpg', alt: 'Rifacimento con archi in pietra' }
+    ]
+  }
+};
+
+function openServiceModal(key) {
+  const d = serviceData[key];
+  document.getElementById('modalTag').textContent = d.tag;
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('modalDesc').textContent = d.desc;
+  document.getElementById('modalGallery').innerHTML = d.photos
+    .map(p => '<div class="sm-item"><img src="' + p.src + '" alt="' + p.alt + '" loading="lazy"></div>')
+    .join('');
+  const modal = document.getElementById('svcModal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeServiceModal() {
+  document.getElementById('svcModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeServiceModal();
+});
+</script>
+
 
 <!-- ═══ LEAFLET MAP ═══════════════════════════════════════════════════ -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
